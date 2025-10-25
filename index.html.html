@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urdu Joke Fetcher 🎭</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Noto Nastaliq Urdu", serif;
+      background-image: linear-gradient(to right,#0a0301,#4e4c4c);
+      text-align: center;
+      margin-top: 100px;
+      color: #ffffff;
+      
+    }
+    button {
+      background-color: #c95c02;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: "Noto Nastaliq Urdu", serif;
+    }
+    button:hover {
+      background-color: #6b442a;
+    }
+    #joke {
+      margin-top: 40px;
+      font-size: 22px;
+      line-height: 1.7;
+      font-family: "Noto Nastaliq Urdu", serif;
+    }
+  </style>
+</head>
+<body>
+ <h1>😂 اردو لطیفے</h1>
+  <button id="btn">لطیفہ دکھاؤ🎭</button>
+  <div id="joke"></div>
+
+  <script>
+    const jokeDiv = document.getElementById("joke");
+    const btn = document.getElementById("btn");
+
+    btn.addEventListener("click", async () => {
+      // 1️⃣ Fetch API
+      try{ 
+        response = await fetch("https://jokeapi-production.up.railway.app/random_joke");
+
+      // 2️⃣ Convert JSON to object
+      const data = await response.json();
+
+      // 3️⃣ Display the joke
+      jokeDiv.innerHTML = `😂 ${data.joke}`;
+    }
+    catch(error){
+      jokeDiv.innerHTML = `معاف کیجیے! لطیفہ نہیں ملا`;
+    }
+    });
+  </script>
+</body>
+</html>
